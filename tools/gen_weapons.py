@@ -96,6 +96,9 @@ for i, pt, en, cls, style, method, mat, dmg, spd, shape, col, pat in W:
     lang['pt_br'][f'item.vharok.{i}'] = pt; lang['en_us'][f'item.vharok.{i}'] = en
 lang['pt_br'].update({'vharok.tab': 'Armas de Vharok', 'vharok.combo': 'Golpe %s de %s', 'vharok.finisher': 'Golpe final!'})
 lang['en_us'].update({'vharok.tab': 'Weapons of Vharok', 'vharok.combo': 'Strike %s of %s', 'vharok.finisher': 'Finisher!'})
+import sys; sys.path.insert(0, 'tools'); from lang import T
+for k, (pt, en) in T.items():
+    lang['pt_br'][k] = pt; lang['en_us'][k] = en
 with zipfile.ZipFile('libs/vharok-base.jar') as z:
     for code, extra in lang.items():
         dump(A/f'lang/{code}.json', {**json.loads(z.read(f'assets/vharok/lang/{code}.json')), **extra})
