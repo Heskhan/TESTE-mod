@@ -95,7 +95,7 @@ final class Quests {
     }
 
     private static void give(ServerPlayer player, ItemStack stack) {
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
+        if (!player.getInventory().add(stack)) player.spawnAtLocation((ServerLevel) player.level(), stack);
     }
 
     private static void summon(ServerPlayer player, int stage) {
