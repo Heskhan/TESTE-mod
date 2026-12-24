@@ -1,0 +1,30 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = 'br.vharok'
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+neoForge {
+    version = project.neo_version
+    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
+}
+
+// O mod 0.1.1 (criacao de personagem, racas, CPM) entra pronto; o codigo novo fica em src/.
+def baseJar = file('libs/vharok-base.jar')
+
+dependencies {
+    compileOnly files(baseJar)
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.named('jar', Jar) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE   // o que esta em src/ vence
+    from(zipTree(baseJar)) {
+        exclude 'META-INF/MANIFEST.MF', 'META-INF/neoforge.mods.toml', 'assets/vharok/lang/**'
+    }
+}

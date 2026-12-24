@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  M",
+    " M ",
+    "SG "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "M": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "vharok:rapier"
+  }
+}

@@ -1,0 +1,32 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="vharok"
+version="0.2.0"
+displayName="Cinzas de Vharok"
+description='''
+RPG sombrio de fantasia: raças, classes, patronos e saurinos.
+Dark fantasy RPG: races, classes, patrons and saurians.
+Inclui / bundles Customizable Player Models (MIT, tom5454).
+'''
+
+[[dependencies.vharok]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.119,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.vharok]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.vharok]]
+modId="cpm"
+type="required"
+versionRange="[0,)"
+ordering="NONE"
+side="BOTH"

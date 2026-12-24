@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A",
+    " M",
+    "S "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "M": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "vharok:pact_blade"
+  }
+}
