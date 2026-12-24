@@ -68,7 +68,7 @@ final class Combat {
 
     private static void shove(LivingEntity entity, Vec3 direction, double force) {
         entity.push(direction.x * force, force * 0.25, direction.z * force);
-        entity.hurtMarked = true;
+        entity.needsSync = true;
     }
 
     static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {

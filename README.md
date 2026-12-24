@@ -8,7 +8,7 @@ Depois de cada envio, o GitHub compila sozinho. O `.jar` fica no ramo **resultad
 ## Andamento
 - [x] Criação de personagem, raças, classes, patronos, início (0.1)
 - [x] Focinhos próprios por espécie (0.1.1)
-- [ ] Armas e combate por classe (0.2, aguardando a primeira compilação)
+- [ ] Armas e combate por classe (0.2)
 - [ ] Magias e árvore de habilidades
 - [ ] Reinos, NPCs com nomes, profissões e rotina
 - [ ] Missões e história principal
