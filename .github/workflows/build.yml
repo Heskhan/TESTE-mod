@@ -22,6 +22,21 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew build --no-daemon 2>&1 | tee build.log
+      - name: Testar em um servidor
+        run: |
+          set -o pipefail
+          V=$(grep '^neo_version=' gradle.properties | cut -d= -f2)
+          mkdir -p server/mods && cd server
+          curl -fsSL -o installer.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$V/neoforge-$V-installer.jar"
+          java -jar installer.jar --installServer > install.log
+          cp ../build/libs/*.jar mods/
+          echo eula=true > eula.txt
+          printf 'level-type=minecraft:flat\nonline-mode=false\n' > server.properties
+          # espera o servidor subir, confere os itens novos e desliga
+          (for i in $(seq 1 120); do grep -q 'Done (' ../server.log 2>/dev/null && break; sleep 2; done
+           echo 'summon minecraft:item 0 100 0 {Item:{id:"vharok:longsword"}}'; sleep 5; echo stop) \
+            | timeout 400 bash run.sh nogui 2>&1 | tee ../server.log
+          grep -q 'Done (' ../server.log
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -32,7 +47,7 @@ jobs:
         if: always()
         run: |
           mkdir out
-          cp build.log out/ 2>/dev/null || true
+          cp build.log server.log out/ 2>/dev/null || true
           cp build/libs/*.jar out/ 2>/dev/null || true
           cd out
           git init -q -b resultado
