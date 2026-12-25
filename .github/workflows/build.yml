@@ -72,7 +72,7 @@ jobs:
           name: vharok-mod
           path: jar
       - name: Instalar tela virtual
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool imagemagick libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool openbox imagemagick libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
       - name: Jogar o roteiro de teste
         run: xvfb-run -a -s "-screen 0 1280x720x24" bash tools/smoke.sh
       - name: Publicar fotos

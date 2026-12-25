@@ -17,10 +17,11 @@ shot() { sleep "${2:-3}"; import -window root "$OUT/$1.png"; }
 waitfor() { for i in $(seq 1 "$3"); do grep -q "$1" "$2" 2>/dev/null && return 0; sleep 2; done; return 1; }
 
 waitfor 'Done (' "$OUT/servidor.log" 90
+openbox > /dev/null 2>&1 &   # sem gerenciador de janelas o jogo nao recebe teclado
 ./gradlew runSmoke --no-daemon > "$OUT/cliente.log" 2>&1 &
 if ! waitfor 'Dev joined the game' "$OUT/servidor.log" 240; then shot 00_falha 1; exit 1; fi
 shot 01_entrada 25
-export WIN=$(xdotool search --name Minecraft | head -1); xdotool windowfocus "$WIN" 2>/dev/null
+xdotool search --name Minecraft windowactivate 2>/dev/null
 . tools/roteiro.sh
 cmd stop; sleep 5; pkill -f runSmoke || true; pkill -f 'gradle' || true
 grep -q 'Dev joined the game' "$OUT/servidor.log"

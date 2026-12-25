@@ -55,3 +55,4 @@ sleep 5
 cmd vharok testar_reinos
 cmd tp Dev 160 -45 -35 0 25
 shot 18_reino 25
+for x in 0 80 160; do cmd tp Dev $x -48 -22 0 35; shot 19_povoado_$x 15; done

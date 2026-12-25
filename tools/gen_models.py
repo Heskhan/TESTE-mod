@@ -71,8 +71,8 @@ def weapon(i):
 DISPLAY = {
  'thirdperson_righthand': {'rotation':[0,-90,10],'translation':[0,4,0.5],'scale':[0.85,0.85,0.85]},
  'thirdperson_lefthand':  {'rotation':[0,90,-10],'translation':[0,4,0.5],'scale':[0.85,0.85,0.85]},
- 'firstperson_righthand': {'rotation':[0,-90,-20],'translation':[1.13,3.2,1.13],'scale':[0.68,0.68,0.68]},
- 'firstperson_lefthand':  {'rotation':[0,90,20],'translation':[1.13,3.2,1.13],'scale':[0.68,0.68,0.68]},
+ 'firstperson_righthand': {'rotation':[0,-90,-20],'translation':[1.13,1.8,1.13],'scale':[0.5,0.5,0.5]},
+ 'firstperson_lefthand':  {'rotation':[0,90,20],'translation':[1.13,1.8,1.13],'scale':[0.5,0.5,0.5]},
 }
 WEAPONS = 'greataxe greatsword longsword rapier dagger handwraps war_mace oath_blade hunting_spear druid_staff sorcerer_focus wizard_staff pact_blade'.split()
 
