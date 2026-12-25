@@ -55,6 +55,7 @@ final class Magic {
                 player.sendOverlayMessage(Component.translatable("vharok.spell.nomana", p.mana, s.cost));
             } else if (cast(player, s)) {
                 p.mana -= s.cost;
+                Anim.play(player, Anim.CAST, 1);
                 player.sendOverlayMessage(Component.translatable("vharok.spell.cast", Component.translatable(s.key()), p.mana, maxMana(player)));
                 player.getCooldowns().addCooldown(event.getItemStack(), 15);
             }

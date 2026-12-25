@@ -1,6 +1,23 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "vharok:item/handwraps"
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "vharok:item/handwraps"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "vharok:item/handwraps_3d"
   }
+ }
 }

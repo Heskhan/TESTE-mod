@@ -39,6 +39,7 @@ final class Combat {
         int step = chained ? last.step() % style.combo + 1 : 1;
         STATES.put(player.getUUID(), new State(style, step, player.tickCount));
         boolean finisher = step == style.combo;
+        Anim.play(player, style.ordinal(), step);
 
         boolean mastery = weapon.clazz().equals(player.getData(Vharok.CHARACTER.get()).clazz().toUpperCase(java.util.Locale.ROOT));
         float damage = (2.0f + 6.0f * style.splash) * (mastery ? 1.35f : 1.0f) * (finisher ? 1.8f : 1.0f);
@@ -64,6 +65,19 @@ final class Combat {
         } else {
             player.sendOverlayMessage(Component.translatable("vharok.combo", step, style.combo));
         }
+    }
+
+    /** Golpe no ar: so anima, seguindo a sequencia. */
+    static void swing(ServerPlayer player) {
+        Weapons.Info weapon = Weapons.info(player.getMainHandItem());
+        if (weapon == null) return;
+        Style style = weapon.style();
+        State last = STATES.get(player.getUUID());
+        boolean chained = last != null && last.style() == style && player.tickCount - last.tick() <= COMBO_WINDOW;
+        if (chained && player.tickCount - last.tick() < 6) return;
+        int step = chained ? last.step() % style.combo + 1 : 1;
+        STATES.put(player.getUUID(), new State(style, step, player.tickCount));
+        Anim.play(player, style.ordinal(), step);
     }
 
     private static void shove(LivingEntity entity, Vec3 direction, double force) {

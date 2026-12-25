@@ -158,3 +158,6 @@ public final class Weapons {
     private Weapons() {}
 }
 ''', encoding='utf-8')
+
+import subprocess
+subprocess.run([sys.executable, 'tools/gen_models.py'], check=True)

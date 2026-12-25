@@ -48,12 +48,15 @@ final class Quests {
         String job = Npcs.job(event.getTarget());
         boolean herald = job.equals("ARAUTO");
         boolean guard = job.equals("GUARDA") && !player.isShiftKeyDown();
-        if ((!herald && !guard) || Progress.clazz(player).isEmpty()) return;
+        // Agachado: os demais oferecem missoes secundarias. De pe, comercio normal.
+        boolean side = player.isShiftKeyDown() && SideQuests.offers(job);
+        if ((!herald && !guard && !side) || Progress.clazz(player).isEmpty()) return;
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         if (herald) herald(player, event.getTarget().blockPosition().asLong());
-        else bounty(player);
+        else if (guard) bounty(player);
+        else SideQuests.talk(player, job, event.getTarget().blockPosition().asLong());
     }
 
     private static void say(ServerPlayer player, String key, Object... args) {
@@ -94,7 +97,7 @@ final class Quests {
         say(player, "vharok.quest.new", Component.translatable("vharok.quest." + p.stage + ".goal"));
     }
 
-    private static void give(ServerPlayer player, ItemStack stack) {
+    static void give(ServerPlayer player, ItemStack stack) {
         if (!player.getInventory().add(stack)) player.spawnAtLocation((ServerLevel) player.level(), stack);
     }
 

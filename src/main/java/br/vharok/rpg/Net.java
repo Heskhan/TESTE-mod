@@ -22,7 +22,7 @@ public final class Net {
         }
     }
 
-    /** Servidor -> cliente: nivel;xp;xp_total;pontos;mana;etapa;contagem;total;habilidades. */
+    /** Servidor -> cliente: nivel;xp;xp_total;pontos;mana;etapa;contagem;total;habilidades;secundaria;contagem;total. */
     public record Book(String data) implements CustomPacketPayload {
         public static final Type<Book> TYPE = new Type<>(Vharok.id("book"));
         public static final StreamCodec<ByteBuf, Book> CODEC = ByteBufCodecs.STRING_UTF8.map(Book::new, Book::data);
@@ -38,10 +38,15 @@ public final class Net {
                 .playToServer(Action.TYPE, Action.CODEC, (payload, context) -> context.enqueueWork(() -> {
                     if (context.player() instanceof ServerPlayer player) handle(player, payload.action());
                 }))
-                .playToClient(Book.TYPE, Book.CODEC);
+                .playToClient(Book.TYPE, Book.CODEC)
+                .playToClient(Anim.Play.TYPE, Anim.Play.CODEC);
     }
 
     static void handle(ServerPlayer player, String action) {
+        if (action.equals("swing")) {
+            Combat.swing(player);
+            return;
+        }
         if (Progress.clazz(player).isEmpty()) return;
         if (action.startsWith("learn:")) Skills.learn(player, action.substring(6));
         if (action.startsWith("choose:")) {
@@ -50,7 +55,7 @@ public final class Net {
         }
         Progress p = Progress.of(player);
         String data = String.join(";", "" + p.level, "" + p.xp, "" + p.xpNeeded(), "" + p.points, "" + p.mana,
-                "" + p.stage, "" + p.count, "" + Quests.STAGES[p.stage].amount(), String.join(",", p.skills));
+                "" + p.stage, "" + p.count, "" + Quests.STAGES[p.stage].amount(), String.join(",", p.skills), p.side, "" + p.sideCount, "" + SideQuests.amount(p.side));
         PacketDistributor.sendToPlayer(player, new Book(data));
     }
 

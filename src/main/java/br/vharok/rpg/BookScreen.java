@@ -64,6 +64,14 @@ public class BookScreen extends Screen {
         if (Quests.STAGES[num(5)].amount() > 1) {
             graphics.centeredText(font, Component.translatable("vharok.quest.progress", num(6), num(7)), width / 2, 192, 0xFFB0B0B0);
         }
+        side(graphics);
+    }
+
+    private void side(GuiGraphicsExtractor graphics) {
+        if (data[9].isEmpty()) return;
+        String id = data[9].toLowerCase(java.util.Locale.ROOT);
+        graphics.centeredText(font, Component.translatable("vharok.side." + id + ".goal", num(11)), width / 2, 210, 0xFFC9B6FF);
+        graphics.centeredText(font, Component.translatable("vharok.quest.progress", num(10), num(11)), width / 2, 224, 0xFFB0B0B0);
     }
 
     @Override

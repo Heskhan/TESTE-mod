@@ -34,7 +34,7 @@ jobs:
           printf 'level-type=minecraft:flat\nonline-mode=false\n' > server.properties
           # espera o servidor subir, confere os itens novos e desliga
           (for i in $(seq 1 120); do grep -q 'Done (' ../server.log 2>/dev/null && break; sleep 2; done
-           echo 'summon minecraft:item 0 100 0 {Item:{id:"vharok:longsword"}}'; sleep 3; echo 'vharok testar_reinos'; sleep 25; echo stop) \
+           echo 'summon minecraft:item 0 100 0 {Item:{id:"vharok:longsword"}}'; sleep 3; echo 'vharok testar_reinos'; sleep 25; echo 'summon vharok:npc 0 -60 0'; sleep 3; echo stop) \
             | timeout 400 bash run.sh nogui 2>&1 | tee ../server.log
           grep -q 'reinos de teste construidos' ../server.log
       - uses: actions/upload-artifact@v4

@@ -57,3 +57,19 @@ for i,(gp,ge,tp,te) in enumerate(Q):
     T[f'vharok.quest.{i}.goal']=(gp,ge); T[f'vharok.quest.{i}.talk']=(tp,te)
 for n,pt,en,ap,ae in [(4,'Cavaleiro de Cinzas','Ash Knight','Uma armadura se levanta da poeira.','A suit of armor rises from the dust.'),(7,'Guardião do Coração','Guardian of the Heart','A terra se abre e o Guardião sai, faminto.','The ground opens and the Guardian crawls out, starving.'),(9,'Vharok Desperto','Vharok Awakened','O céu escurece. "Quem carrega meu coração?"','The sky darkens. "Who carries my heart?"')]:
     T[f'vharok.boss.{n}']=(pt,en); T[f'vharok.boss.{n}.appear']=(ap,ae)
+
+T['entity.vharok.npc']=('Morador','Townsfolk')
+SIDE = {
+ 'ferreiro':('Ferreiro','Traga %s barras de ferro ao Ferreiro.','Bring %s iron ingots to the Blacksmith.','"A forja está fria. Preciso de ferro."','"The forge is cold. I need iron."'),
+ 'armeiro':('Armeiro','Traga %s couros ao Armeiro.','Bring %s leather to the Armorer.','"Armadura sem couro machuca quem usa."','"Armor without leather hurts the wearer."'),
+ 'fazendeiro':('Fazendeiro','Traga %s trigos ao Fazendeiro.','Bring %s wheat to the Farmer.','"A cinza matou metade da colheita."','"The ash killed half the harvest."'),
+ 'pescador':('Pescador','Traga %s bacalhaus ao Pescador.','Bring %s cod to the Fisher.','"O rio anda dando só peixe cinzento. Ache os bons."','"The river only gives grey fish. Find the good ones."'),
+ 'cacador':('Caçador','Abata %s aranhas e volte ao Caçador.','Kill %s spiders and return to the Hunter.','"Há teias demais na trilha."','"Too many webs on the trail."'),
+ 'taverneiro':('Taverneiro','Abata %s creepers e volte ao Taverneiro.','Kill %s creepers and return to the Innkeeper.','"Um deles quase levou minha adega."','"One of them nearly took my cellar."'),
+ 'sacerdote':('Sacerdote','Liberte %s mortos-vivos e volte ao Sacerdote.','Free %s undead and return to the Priest.','"Eles não deviam estar de pé. Dê descanso a eles."','"They should not be standing. Grant them rest."'),
+ 'escriba':('Escriba','Leve a carta a um Escriba de outro povoado (%s entrega).','Take the letter to a Scribe in another settlement (%s delivery).','"Esta carta não pode cair nas mãos do castelo."','"This letter must not reach the castle."'),
+}
+for k,(n,gp,ge,ip,ie) in SIDE.items():
+    T[f'vharok.side.{k}.goal']=(gp,ge); T[f'vharok.side.{k}.intro']=(f'{n}: {ip}',f'{n}: {ie}')
+T['vharok.side.busy']=('Termine antes a missão que você já aceitou (tecla K).','Finish the task you already took first (K key).')
+T['vharok.side.done']=('Missão secundária concluída!','Side quest complete!')

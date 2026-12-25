@@ -12,10 +12,12 @@ public class VharokRpg {
     public VharokRpg(IEventBus modBus) {
         Weapons.register(modBus);
         Progress.register(modBus);
+        Entities.register(modBus);
         Kingdoms.register(modBus);
         modBus.addListener(Net::register);
         NeoForge.EVENT_BUS.addListener(Combat::onAttack);
         NeoForge.EVENT_BUS.addListener(Combat::onLogout);
+        NeoForge.EVENT_BUS.addListener(SideQuests::onDeath);
         NeoForge.EVENT_BUS.addListener(Magic::onUse);
         NeoForge.EVENT_BUS.addListener(Magic::onTick);
         NeoForge.EVENT_BUS.addListener(Kingdoms::onTick);

@@ -26,6 +26,9 @@ public final class Progress {
     int count;
     int bounty = -1;   // -1: sem contrato
     long questPlace;   // povoado onde a ultima etapa foi entregue
+    String side = "";  // profissao de quem deu a missao secundaria
+    int sideCount;
+    long sidePlace;
 
     private static final MapCodec<Progress> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.INT.optionalFieldOf("level", 1).forGetter(p -> p.level),
@@ -37,8 +40,11 @@ public final class Progress {
             Codec.INT.optionalFieldOf("stage", 0).forGetter(p -> p.stage),
             Codec.INT.optionalFieldOf("count", 0).forGetter(p -> p.count),
             Codec.INT.optionalFieldOf("bounty", -1).forGetter(p -> p.bounty),
-            Codec.LONG.optionalFieldOf("quest_place", 0L).forGetter(p -> p.questPlace)
-    ).apply(i, (level, xp, points, skills, mana, spell, stage, count, bounty, place) -> {
+            Codec.LONG.optionalFieldOf("quest_place", 0L).forGetter(p -> p.questPlace),
+            Codec.STRING.optionalFieldOf("side", "").forGetter(p -> p.side),
+            Codec.INT.optionalFieldOf("side_count", 0).forGetter(p -> p.sideCount),
+            Codec.LONG.optionalFieldOf("side_place", 0L).forGetter(p -> p.sidePlace)
+    ).apply(i, (level, xp, points, skills, mana, spell, stage, count, bounty, place, side, sideCount, sidePlace) -> {
         Progress p = new Progress();
         p.level = level;
         p.xp = xp;
@@ -50,6 +56,9 @@ public final class Progress {
         p.count = count;
         p.bounty = bounty;
         p.questPlace = place;
+        p.side = side;
+        p.sideCount = sideCount;
+        p.sidePlace = sidePlace;
         return p;
     }));
 

@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 
@@ -44,7 +43,7 @@ final class Npcs {
     }
 
     static void spawn(ServerLevel level, BlockPos pos, Job job) {
-        Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.STRUCTURE);
+        Villager villager = Entities.NPC.get().create(level, EntitySpawnReason.STRUCTURE);
         if (villager == null) return;
         villager.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         villager.setCustomName(Component.translatable("vharok.npc.named", name(level.getRandom()),

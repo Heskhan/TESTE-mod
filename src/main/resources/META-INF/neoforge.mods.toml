@@ -2,7 +2,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="vharok"
-version="0.3.0"
+version="0.4.0"
 displayName="Cinzas de Vharok"
 description='''
 RPG sombrio de fantasia: raças, classes, patronos e saurinos.
@@ -30,3 +30,6 @@ type="required"
 versionRange="[0,)"
 ordering="NONE"
 side="BOTH"
+
+[[mixins]]
+config="vharok.mixins.json"
