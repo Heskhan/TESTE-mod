@@ -28,3 +28,18 @@ tasks.named('jar', Jar) {
         exclude 'META-INF/MANIFEST.MF', 'META-INF/neoforge.mods.toml', 'assets/vharok/lang/**'
     }
 }
+
+// Cliente de teste (usado pelo GitHub): carrega o .jar pronto da pasta smoke/mods e entra no servidor local.
+sourceSets { smoke }
+neoForge {
+    addModdingDependenciesTo(sourceSets.smoke)
+    runs {
+        smoke {
+            client()
+            sourceSet = sourceSets.smoke
+            loadedMods = []
+            gameDirectory = file('smoke')
+            programArguments.addAll('--username', 'Dev', '--quickPlayMultiplayer', 'localhost:25565', '--width', '1280', '--height', '720')
+        }
+    }
+}
