@@ -3,11 +3,11 @@
   "pattern": [
     "M",
     "M",
-    "S"
+    "L"
   ],
   "key": {
-    "M": "minecraft:iron_ingot",
-    "S": "minecraft:stick"
+    "L": "minecraft:leather",
+    "M": "minecraft:iron_ingot"
   },
   "result": {
     "id": "vharok:longsword"

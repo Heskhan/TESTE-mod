@@ -7,7 +7,8 @@ public enum Style {
     VELOZ(2.4, 0.7, 4, 0.35f, 0.15),      // combo longo, arco estreito
     ESTOCADA(4.5, 0.92, 3, 0.60f, 0.25),  // linha que atravessa inimigos
     CONTUNDENTE(3.0, 0.3, 3, 0.40f, 0.9), // atordoa e empurra
-    ARCANO(3.5, 0.5, 3, 0.35f, 0.3);
+    ARCANO(3.5, 0.5, 3, 0.35f, 0.3),
+    DESARMADO(2.6, 0.55, 5, 0.40f, 0.35);  // socos, gancho e chutes do monge
 
     final double reach;
     final double minDot;

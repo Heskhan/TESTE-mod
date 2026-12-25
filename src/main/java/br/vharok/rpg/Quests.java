@@ -41,7 +41,7 @@ final class Quests {
             new Stage(Kind.FIM, 1)        // 11
     };
 
-    private static final int BOUNTY = 6;
+    static final int BOUNTY = 6;
 
     static void onInteract(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
@@ -57,6 +57,31 @@ final class Quests {
         if (herald) herald(player, event.getTarget().blockPosition().asLong());
         else if (guard) bounty(player);
         else SideQuests.talk(player, job, event.getTarget().blockPosition().asLong());
+    }
+
+    /** Tecla G: missao do NPC que o jogador esta olhando. */
+    static void talk(ServerPlayer player) {
+        if (Progress.clazz(player).isEmpty()) return;
+        var eye = player.getEyePosition();
+        var look = player.getLookAngle();
+        LivingEntity best = null;
+        double bestDot = 0.9;
+        for (LivingEntity e : player.level().getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(5), Npcs::isNpc)) {
+            double dot = e.getEyePosition().subtract(eye).normalize().dot(look);
+            if (dot > bestDot && player.hasLineOfSight(e)) {
+                best = e;
+                bestDot = dot;
+            }
+        }
+        if (best == null) {
+            player.sendOverlayMessage(Component.translatable("vharok.talk.nobody"));
+            return;
+        }
+        String job = Npcs.job(best);
+        if (job.equals("ARAUTO")) herald(player, best.blockPosition().asLong());
+        else if (job.equals("GUARDA")) bounty(player);
+        else if (SideQuests.offers(job)) SideQuests.talk(player, job, best.blockPosition().asLong());
+        else player.sendOverlayMessage(Component.translatable("vharok.talk.noquest"));
     }
 
     private static void say(ServerPlayer player, String key, Object... args) {

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M",
+    "L "
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "M": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "vharok:wakizashi"
+  }
+}

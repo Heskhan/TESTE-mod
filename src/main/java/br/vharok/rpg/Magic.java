@@ -18,8 +18,10 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Clique direito com uma arma de Vharok lanca a magia; agachado, troca de magia. */
@@ -178,8 +180,147 @@ final class Magic {
                 effect(player, MobEffects.SPEED, 10, 2);
                 effect(player, MobEffects.JUMP_BOOST, 10, 1);
             }
+            case ESCUDO_ARCANO -> {
+                effect(player, MobEffects.ABSORPTION, 20, 2);
+                effect(player, MobEffects.RESISTANCE, 10, 0);
+                burst(player, ParticleTypes.END_ROD, 1.2, 40);
+            }
+            case NOVA_DE_GELO -> {
+                for (LivingEntity t : around(player, player.position(), 6)) {
+                    hit(player, t, 6 * power);
+                    effect(t, MobEffects.SLOWNESS, 6, 4);
+                    t.setTicksFrozen(t.getTicksRequiredToFreeze() + 120);
+                }
+                burst(player, ParticleTypes.SNOWFLAKE, 3.5, 140);
+            }
+            case CHUVA_DE_METEOROS -> {
+                Vec3 at = ray(player, ParticleTypes.FLAME, 32, t -> { });
+                for (LivingEntity t : around(player, at, 7)) {
+                    hit(player, t, 18 * power);
+                    t.igniteForSeconds(6);
+                }
+                for (int i = 0; i < 9; i++) {
+                    double x = at.x + (level.getRandom().nextDouble() - 0.5) * 10;
+                    double z = at.z + (level.getRandom().nextDouble() - 0.5) * 10;
+                    for (int h = 0; h < 14; h++) level.sendParticles(ParticleTypes.FLAME, x, at.y + h, z, 3, 0.2, 0.3, 0.2, 0.01);
+                    level.sendParticles(ParticleTypes.EXPLOSION, x, at.y + 0.5, z, 2, 0.5, 0.3, 0.5, 0.0);
+                }
+            }
+            case RAIZES_PRENDEDORAS -> {
+                Vec3 at = ray(player, ParticleTypes.HAPPY_VILLAGER, 20, t -> { });
+                for (LivingEntity t : around(player, at, 4)) {
+                    hit(player, t, 3 * power);
+                    effect(t, MobEffects.SLOWNESS, 7, 6);
+                }
+                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.x, at.y, at.z, 80, 2.5, 0.4, 2.5, 0.0);
+            }
+            case FORMA_SELVAGEM -> {
+                effect(player, MobEffects.STRENGTH, 30, 1);
+                effect(player, MobEffects.HEALTH_BOOST, 30, 2);
+                effect(player, MobEffects.RESISTANCE, 30, 0);
+                effect(player, MobEffects.SPEED, 30, 0);
+                player.heal(12);
+                burst(player, ParticleTypes.HAPPY_VILLAGER, 1.0, 50);
+            }
+            case ALCATEIA -> {
+                for (int i = 0; i < 3; i++) {
+                    var wolf = EntityTypes.WOLF.create(level, EntitySpawnReason.MOB_SUMMONED);
+                    if (wolf == null) return false;
+                    wolf.setPos(player.getX() + i - 1, player.getY(), player.getZ() + 1.5);
+                    wolf.tame(player);
+                    wolf.getPersistentData().putLong(SUMMON, level.getGameTime() + 20 * 45);
+                    level.addFreshEntity(wolf);
+                }
+            }
+            case ENCANTO_FEERICO -> {
+                for (LivingEntity t : around(player, player.position(), 8)) {
+                    if (t instanceof Mob mob) mob.setTarget(null);
+                    effect(t, MobEffects.LEVITATION, 3, 0);
+                    effect(t, MobEffects.WEAKNESS, 10, 2);
+                }
+                burst(player, ParticleTypes.CHERRY_LEAVES, 4.0, 100);
+            }
+            case VEU_DOS_SONHOS -> {
+                effect(player, MobEffects.INVISIBILITY, 15, 0);
+                effect(player, MobEffects.SPEED, 15, 2);
+                for (LivingEntity t : around(player, player.position(), 16)) {
+                    if (t instanceof Mob mob) mob.setTarget(null);
+                }
+                burst(player, ParticleTypes.PORTAL, 1.5, 80);
+            }
+            case PACTO_DE_SANGUE -> {
+                if (player.getHealth() <= 5) return false;
+                player.setHealth(player.getHealth() - 4);
+                effect(player, MobEffects.STRENGTH, 20, 2);
+                effect(player, MobEffects.FIRE_RESISTANCE, 20, 0);
+                Progress p = Progress.of(player);
+                p.mana = Math.min(maxMana(player), p.mana + 40);
+                burst(player, ParticleTypes.SOUL_FIRE_FLAME, 1.0, 40);
+            }
+            case FOGO_DO_ABISMO -> {
+                Vec3 at = ray(player, ParticleTypes.SOUL_FIRE_FLAME, 24, t -> { });
+                for (LivingEntity t : around(player, at, 5)) {
+                    hit(player, t, 14 * power);
+                    t.igniteForSeconds(10);
+                    effect(t, MobEffects.WITHER, 6, 1);
+                }
+                level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + 1, at.z, 200, 2.5, 1.5, 2.5, 0.05);
+            }
+            case TENTACULOS_DO_VAZIO -> {
+                Vec3 at = ray(player, ParticleTypes.SQUID_INK, 20, t -> { });
+                for (LivingEntity t : around(player, at, 7)) {
+                    Vec3 pull = at.subtract(t.position()).normalize();
+                    t.push(pull.x, 0.35, pull.z);
+                    t.needsSync = true;
+                    hit(player, t, 6 * power);
+                    effect(t, MobEffects.SLOWNESS, 5, 3);
+                }
+                level.sendParticles(ParticleTypes.SQUID_INK, at.x, at.y + 0.5, at.z, 90, 1.5, 0.8, 1.5, 0.02);
+            }
+            case OLHAR_DO_ALEM -> ray(player, ParticleTypes.SCULK_SOUL, 30, t -> {
+                hit(player, t, 20 * power);
+                effect(t, MobEffects.DARKNESS, 10, 0);
+                effect(t, MobEffects.WEAKNESS, 10, 2);
+                effect(t, MobEffects.GLOWING, 10, 0);
+            });
+            case LANCA_RADIANTE -> ray(player, ParticleTypes.END_ROD, 30, t -> {
+                hit(player, t, (t.isInvertedHealAndHarm() ? 16 : 10) * power);
+                player.heal(5 * power);
+            });
+            case ASAS_DE_LUZ -> {
+                effect(player, MobEffects.LEVITATION, 2, 3);
+                effect(player, MobEffects.SLOW_FALLING, 20, 0);
+                party(player, MobEffects.REGENERATION, MobEffects.RESISTANCE);
+                burst(player, ParticleTypes.END_ROD, 2.0, 70);
+            }
+            case LAMINA_ESPECTRAL -> {
+                for (LivingEntity t : around(player, player.position(), 4.5)) hit(player, t, 10 * power);
+                for (int i = 0; i < 36; i++) {
+                    double a = Math.PI * 2 * i / 36;
+                    level.sendParticles(ParticleTypes.SWEEP_ATTACK, player.getX() + Math.cos(a) * 3, player.getY() + 1, player.getZ() + Math.sin(a) * 3, 1, 0, 0, 0, 0);
+                }
+            }
+            case ARMADURA_DE_SOMBRAS -> {
+                effect(player, MobEffects.ABSORPTION, 30, 3);
+                effect(player, MobEffects.RESISTANCE, 30, 1);
+                burst(player, ParticleTypes.SQUID_INK, 0.8, 30);
+            }
         }
         return true;
+    }
+
+    private static final String SUMMON = "vharok_summon";
+
+    /** Criaturas chamadas por magia somem quando o tempo acaba. */
+    static void onSummonTick(EntityTickEvent.Post event) {
+        var entity = event.getEntity();
+        if (entity.level().isClientSide() || entity.tickCount % 20 != 0) return;
+        long until = entity.getPersistentData().getLongOr(SUMMON, 0L);
+        if (until > 0 && entity.level().getGameTime() > until) entity.discard();
+    }
+
+    private static void burst(ServerPlayer player, SimpleParticleType particle, double spread, int count) {
+        ((ServerLevel) player.level()).sendParticles(particle, player.getX(), player.getY() + 1, player.getZ(), count, spread, spread * 0.4, spread, 0.02);
     }
 
     private static boolean open(ServerLevel level, BlockPos pos) {

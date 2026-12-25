@@ -10,13 +10,12 @@ Use um **mundo novo**: os povoados limpam o terreno onde são construídos.
 
 | Ação | Como |
 |---|---|
-| Livro do personagem (nível, missão, habilidades) | tecla **K** ou `/vharok livro` |
-| Lançar magia | clique direito com uma arma de Vharok |
-| Trocar de magia | agachado + clique direito |
+| Livro do personagem (nível, habilidades, aparência) | tecla **K** ou `/vharok livro` |
+| Diário de missões | tecla **J** |
+| Aceitar/entregar missão | olhe para o NPC e aperte **G** |
+| Lançar magia / trocar de magia | clique direito / agachado + clique direito, com arma de Vharok |
 | Achar povoados | `/vharok reinos` |
-| Missão principal | clique direito no **Arauto** |
-| Contrato repetível | clique direito no **Guarda** |
-| Missões secundárias | **agachado + clique direito** nos outros NPCs (ferreiro, armeiro, fazendeiro, pescador, caçador, taverneiro, sacerdote, escriba) |
+| Golpes desarmados | classe Monge, de mãos vazias |
 
 ## Testes automáticos
 A cada envio o GitHub compila, liga um servidor e abre o jogo de verdade; as fotos ficam no ramo **telas** (roteiro em `tools/roteiro.sh`).

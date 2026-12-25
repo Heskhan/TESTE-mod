@@ -6,10 +6,10 @@ from PIL import Image
 W = [
  ('greataxe','Machado Grande do Clã','Clan Greataxe','BARBARIAN','PESADO','axe','IRON',7,-3.2,'axe',(160,60,50),['MM','MS',' S']),
  ('greatsword','Montante de Cinzas','Ash Greatsword','FIGHTER','PESADO','sword','IRON',6,-3.0,'great',(130,130,140),[' M ','MMM',' S ']),
- ('longsword','Espada Longa','Longsword','FIGHTER','ESPADA','sword','IRON',4,-2.4,'sword',(200,205,215),['M','M','S']),
+ ('longsword','Espada Longa','Longsword','FIGHTER','ESPADA','sword','IRON',4,-2.4,'sword',(200,205,215),['M','M','L']),
  ('rapier','Florete do Trovador','Troubadour Rapier','BARD','ESTOCADA','sword','IRON',2,-1.8,'thin',(220,200,120),['  M',' M ','SG ']),
  ('dagger','Adaga Sombria','Shadow Dagger','ROGUE','VELOZ','sword','IRON',1,-1.2,'dagger',(110,90,150),['M','S']),
- ('handwraps','Manoplas do Monge','Monk Handwraps','MONK','VELOZ','sword','IRON',1,-1.0,'fist',(190,160,120),['LL','LS']),
+ ('handwraps','Manoplas do Monge','Monk Handwraps','MONK','DESARMADO','sword','IRON',1,-1.0,'fist',(190,160,120),['LL','LS']),
  ('war_mace','Maça Sagrada','Sacred War Mace','CLERIC','CONTUNDENTE','sword','IRON',5,-2.8,'mace',(230,210,130),[' MM',' GM','S  ']),
  ('oath_blade','Lâmina do Juramento','Oath Blade','PALADIN','ESPADA','sword','DIAMOND',4,-2.6,'sword',(250,230,150),['G','M','S']),
  ('hunting_spear','Lança de Caça','Hunting Spear','RANGER','ESTOCADA','sword','IRON',3,-2.6,'spear',(150,170,150),['  M',' S ','S  ']),
@@ -17,6 +17,13 @@ W = [
  ('sorcerer_focus','Foco de Sangue','Blood Focus','SORCERER','ARCANO','sword','GOLD',2,-2.0,'orb',(220,60,90),[' A ','AGA',' S ']),
  ('wizard_staff','Cajado Arcano','Arcane Staff','WIZARD','ARCANO','sword','WOOD',2,-2.4,'staff',(90,150,240),['  A',' S ','S  ']),
  ('pact_blade','Lâmina do Pacto','Pact Blade','WARLOCK','ARCANO','sword','IRON',3,-2.4,'curved',(150,60,200),[' A',' M','S ']),
+ ('katana','Katana','Katana','FIGHTER','ESPADA','sword','IRON',4,-2.2,'katana',(215,222,232),['  M',' M ','L  ']),
+ ('wakizashi','Wakizashi','Wakizashi','ROGUE','VELOZ','sword','IRON',2,-1.5,'wakizashi',(215,222,232),[' M','L ']),
+ ('nunchaku','Nunchaku','Nunchaku','MONK','VELOZ','sword','IRON',2,-1.4,'nunchaku',(150,95,55),['M M','S S']),
+ ('bo_staff','Bastão Bo','Bo Staff','MONK','CONTUNDENTE','sword','WOOD',3,-2.0,'bo',(160,110,65),['  S',' L ','S  ']),
+ ('sai','Sai','Sai','MONK','VELOZ','sword','IRON',2,-1.3,'sai',(170,175,190),['MMM',' M ',' L ']),
+ ('naginata','Naginata','Naginata','FIGHTER','PESADO','sword','IRON',5,-2.9,'naginata',(200,205,215),[' M',' M','S ']),
+ ('war_fan','Leque de Guerra','War Fan','BARD','ESPADA','sword','IRON',2,-1.8,'fan',(190,45,55),['AMA',' L ']),
 ]
 KEYS = {'M':'minecraft:iron_ingot','S':'minecraft:stick','G':'minecraft:gold_ingot','L':'minecraft:leather','A':'minecraft:amethyst_shard'}
 
@@ -70,6 +77,33 @@ def texture(shape, col):
                 if d <= 20: p(x, y, hi if (x-6)**2+(y-4)**2 <= 3 else col if d <= 11 else lo)
         for y in range(11, 15): p(7, y, wood); p(8, y, wood2)
         p(6, 11, (230,200,90)); p(9, 11, (230,200,90))
+    elif shape in ('katana', 'wakizashi'):
+        start, end = (5, 16) if shape == 'katana' else (7, 14)
+        diag(start-4, start, (40,30,45))
+        for i in range(start, end): p(i, 15-i - (i > 11), col); p(i, 14-i - (i > 11), hi)
+        for k in (-1, 0, 1): p(start+k, 15-start+k, (200,165,70))
+    elif shape == 'nunchaku':
+        for i in range(0, 6): p(2+i, 13-i, col); p(3+i, 13-i, wood2)
+        for x, y in ((8,6),(9,5),(10,5),(11,6)): p(x, y, (190,190,200))
+        for i in range(0, 6): p(11+i//2, 7+i, col); p(12+i//2, 7+i, wood2)
+    elif shape == 'bo':
+        diag(0, 16, col)
+        for i in (1, 7, 8, 14): p(i, 15-i, (60,35,30))
+    elif shape == 'sai':
+        diag(1, 5, (170,40,45))
+        for i in range(5, 15): p(i, 15-i, col)
+        for k in (2, 3, 4):
+            p(5-k+k//2, 10-k, col); p(5+k, 10+k-k//2, col)
+    elif shape == 'naginata':
+        diag(0, 10, wood); p(10, 5, (200,165,70)); p(9, 5, (200,165,70))
+        for i in range(10, 16): p(i, 15-i, col); p(i, 14-i, hi); p(i-1, 14-i, col)
+    elif shape == 'fan':
+        for x in range(16):
+            for y in range(16):
+                dx, dy = x-4, 12-y
+                d = dx*dx+dy*dy
+                if dx >= 0 and dy >= 0 and 16 <= d <= 110: p(x, y, (225,200,90) if d > 88 or (dx*2 + dy) % 6 == 0 else col)
+        diag(1, 6, wood2)
     else:  # fist
         for x in range(4, 13):
             for y in range(4, 13):
@@ -148,6 +182,26 @@ public final class Weapons {
             if (stack.is(e.getKey().get())) return e.getValue();
         }
         return null;
+    }
+
+    /** Arma entregue ao criar o personagem. */
+    static Item starter(String clazz) {
+        DeferredItem<Item> item = switch (clazz) {
+            case "BARBARIAN" -> GREATAXE;
+            case "BARD" -> RAPIER;
+            case "CLERIC" -> WAR_MACE;
+            case "DRUID" -> DRUID_STAFF;
+            case "FIGHTER" -> LONGSWORD;
+            case "MONK" -> BO_STAFF;
+            case "PALADIN" -> OATH_BLADE;
+            case "RANGER" -> HUNTING_SPEAR;
+            case "ROGUE" -> DAGGER;
+            case "SORCERER" -> SORCERER_FOCUS;
+            case "WARLOCK" -> PACT_BLADE;
+            case "WIZARD" -> WIZARD_STAFF;
+            default -> null;
+        };
+        return item == null ? null : item.get();
     }
 
     static void register(IEventBus modBus) {

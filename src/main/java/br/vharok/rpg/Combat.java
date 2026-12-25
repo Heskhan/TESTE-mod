@@ -29,7 +29,7 @@ final class Combat {
     static void onAttack(AttackEntityEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (!(event.getTarget() instanceof LivingEntity target)) return;
-        Weapons.Info weapon = Weapons.info(player.getMainHandItem());
+        Weapons.Info weapon = weapon(player);
         // Golpe sem recarga nao conta: evita combo por clique repetido.
         if (weapon == null || player.getAttackStrengthScale(0.5f) < 0.85f) return;
 
@@ -69,7 +69,7 @@ final class Combat {
 
     /** Golpe no ar: so anima, seguindo a sequencia. */
     static void swing(ServerPlayer player) {
-        Weapons.Info weapon = Weapons.info(player.getMainHandItem());
+        Weapons.Info weapon = weapon(player);
         if (weapon == null) return;
         Style style = weapon.style();
         State last = STATES.get(player.getUUID());
@@ -78,6 +78,30 @@ final class Combat {
         int step = chained ? last.step() % style.combo + 1 : 1;
         STATES.put(player.getUUID(), new State(style, step, player.tickCount));
         Anim.play(player, style.ordinal(), step);
+    }
+
+    /** A arma na mao; o monge de maos vazias luta desarmado. */
+    private static Weapons.Info weapon(ServerPlayer player) {
+        if (player.getMainHandItem().isEmpty()) return monk(player) ? new Weapons.Info(Style.DESARMADO, "MONK") : null;
+        return Weapons.info(player.getMainHandItem());
+    }
+
+    private static boolean monk(ServerPlayer player) {
+        return Progress.clazz(player).equals("MONK");
+    }
+
+    /** Dano extra do monge sem arma, crescendo com o nivel. */
+    static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 5 != 0) return;
+        var attribute = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (attribute == null) return;
+        var id = Vharok.id("unarmed");
+        if (player.getMainHandItem().isEmpty() && monk(player)) {
+            attribute.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id,
+                    4.0 + Progress.of(player).level * 0.4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+        } else {
+            attribute.removeModifier(id);
+        }
     }
 
     private static void shove(LivingEntity entity, Vec3 direction, double force) {

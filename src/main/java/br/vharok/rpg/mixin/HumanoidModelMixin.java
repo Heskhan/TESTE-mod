@@ -18,6 +18,8 @@ public abstract class HumanoidModelMixin {
     @Shadow @Final public ModelPart rightArm;
     @Shadow @Final public ModelPart leftArm;
     @Shadow @Final public ModelPart body;
+    @Shadow @Final public ModelPart rightLeg;
+    @Shadow @Final public ModelPart leftLeg;
 
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At("TAIL"))
     private void vharok$attack(HumanoidRenderState state, CallbackInfo ci) {
@@ -32,5 +34,10 @@ public abstract class HumanoidModelMixin {
         leftArm.yRot += (p[4] - leftArm.yRot) * w;
         leftArm.zRot += (p[5] - leftArm.zRot) * w;
         body.yRot += p[6] * 0.5f * w;
+        if (p[7] != 0 || p[8] != 0 || p[9] != 0) {
+            rightLeg.xRot += (p[7] - rightLeg.xRot) * w;
+            rightLeg.zRot += (p[8] - rightLeg.zRot) * w;
+            leftLeg.xRot += (p[9] - leftLeg.xRot) * w;
+        }
     }
 }

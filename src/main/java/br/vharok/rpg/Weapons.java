@@ -32,7 +32,7 @@ public final class Weapons {
             p -> p.sword(ToolMaterial.IRON, 2.0f, -1.8f));
     public static final DeferredItem<Item> DAGGER = weapon("dagger", Style.VELOZ, "ROGUE",
             p -> p.sword(ToolMaterial.IRON, 1.0f, -1.2f));
-    public static final DeferredItem<Item> HANDWRAPS = weapon("handwraps", Style.VELOZ, "MONK",
+    public static final DeferredItem<Item> HANDWRAPS = weapon("handwraps", Style.DESARMADO, "MONK",
             p -> p.sword(ToolMaterial.IRON, 1.0f, -1.0f));
     public static final DeferredItem<Item> WAR_MACE = weapon("war_mace", Style.CONTUNDENTE, "CLERIC",
             p -> p.sword(ToolMaterial.IRON, 5.0f, -2.8f));
@@ -48,6 +48,20 @@ public final class Weapons {
             p -> p.sword(ToolMaterial.WOOD, 2.0f, -2.4f));
     public static final DeferredItem<Item> PACT_BLADE = weapon("pact_blade", Style.ARCANO, "WARLOCK",
             p -> p.sword(ToolMaterial.IRON, 3.0f, -2.4f));
+    public static final DeferredItem<Item> KATANA = weapon("katana", Style.ESPADA, "FIGHTER",
+            p -> p.sword(ToolMaterial.IRON, 4.0f, -2.2f));
+    public static final DeferredItem<Item> WAKIZASHI = weapon("wakizashi", Style.VELOZ, "ROGUE",
+            p -> p.sword(ToolMaterial.IRON, 2.0f, -1.5f));
+    public static final DeferredItem<Item> NUNCHAKU = weapon("nunchaku", Style.VELOZ, "MONK",
+            p -> p.sword(ToolMaterial.IRON, 2.0f, -1.4f));
+    public static final DeferredItem<Item> BO_STAFF = weapon("bo_staff", Style.CONTUNDENTE, "MONK",
+            p -> p.sword(ToolMaterial.WOOD, 3.0f, -2.0f));
+    public static final DeferredItem<Item> SAI = weapon("sai", Style.VELOZ, "MONK",
+            p -> p.sword(ToolMaterial.IRON, 2.0f, -1.3f));
+    public static final DeferredItem<Item> NAGINATA = weapon("naginata", Style.PESADO, "FIGHTER",
+            p -> p.sword(ToolMaterial.IRON, 5.0f, -2.9f));
+    public static final DeferredItem<Item> WAR_FAN = weapon("war_fan", Style.ESPADA, "BARD",
+            p -> p.sword(ToolMaterial.IRON, 2.0f, -1.8f));
 
     static {
         TABS.register("weapons", () -> CreativeModeTab.builder()
@@ -68,6 +82,26 @@ public final class Weapons {
             if (stack.is(e.getKey().get())) return e.getValue();
         }
         return null;
+    }
+
+    /** Arma entregue ao criar o personagem. */
+    static Item starter(String clazz) {
+        DeferredItem<Item> item = switch (clazz) {
+            case "BARBARIAN" -> GREATAXE;
+            case "BARD" -> RAPIER;
+            case "CLERIC" -> WAR_MACE;
+            case "DRUID" -> DRUID_STAFF;
+            case "FIGHTER" -> LONGSWORD;
+            case "MONK" -> BO_STAFF;
+            case "PALADIN" -> OATH_BLADE;
+            case "RANGER" -> HUNTING_SPEAR;
+            case "ROGUE" -> DAGGER;
+            case "SORCERER" -> SORCERER_FOCUS;
+            case "WARLOCK" -> PACT_BLADE;
+            case "WIZARD" -> WIZARD_STAFF;
+            default -> null;
+        };
+        return item == null ? null : item.get();
     }
 
     static void register(IEventBus modBus) {

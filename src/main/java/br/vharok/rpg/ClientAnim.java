@@ -57,7 +57,7 @@ public final class ClientAnim {
         // golpe no ar tambem anima
         NeoForge.EVENT_BUS.addListener((InputEvent.InteractionKeyMappingTriggered event) -> {
             var player = Minecraft.getInstance().player;
-            if (event.isAttack() && player != null && Weapons.info(player.getMainHandItem()) != null
+            if (event.isAttack() && player != null && (player.getMainHandItem().isEmpty() || Weapons.info(player.getMainHandItem()) != null)
                     && player.getAttackStrengthScale(0.5f) >= 0.85f) {
                 ClientPacketDistributor.sendToServer(new Net.Action("swing"));
             }

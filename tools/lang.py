@@ -20,7 +20,7 @@ T = {
  'vharok.quest.travel':('Arauto: "Leve a notícia a outro povoado. Use /vharok reinos para achar um."','Herald: "Take the news to another settlement. Use /vharok reinos to find one."'),
  'vharok.quest.boss_near':('Ele ainda está por perto. Termine o que começou.','It is still nearby. Finish what you started.'),
  'vharok.quest.boss_down':('O chefe caiu. Volte a um Arauto.','The boss has fallen. Return to a Herald.'),
- 'vharok.quest.choose':('Arauto: "O coração está inteiro. Aperte K e escolha o destino de Vharok."','Herald: "The heart is whole. Press K and choose Vharok\'s fate."'),
+ 'vharok.quest.choose':('Arauto: "O coração está inteiro. Aperte J e escolha o destino de Vharok."','Herald: "The heart is whole. Press J and choose Vharok\'s fate."'),
  'vharok.quest.done':('Arauto: "As cinzas mudaram por sua causa. O povo vai lembrar."','Herald: "The ash has changed because of you. The people will remember."'),
  'vharok.bounty.start':('Guarda: "Há um contrato: abata %s monstros."','Guard: "There is a contract: slay %s monsters."'),
  'vharok.bounty.progress':('Guarda: "Contrato: %s/%s."','Guard: "Contract: %s/%s."'),
@@ -50,7 +50,7 @@ Q = [  # objetivo (pt,en), fala do Arauto ao concluir (pt,en)
  ('Derrote o Guardião do Coração.','Defeat the Guardian of the Heart.','Arauto: "Os fundadores dos reinos mataram Vharok. Nossa paz foi comprada com um assassinato."','Herald: "The founders of the kingdoms killed Vharok. Our peace was bought with a murder."'),
  ('Ato 3: avise outro povoado do que descobriu.','Act 3: warn another settlement of what you learned.','Arauto: "Ele vem cobrar. Quando estiver pronto, chame-o."','Herald: "He comes to collect. When you are ready, call him."'),
  ('Enfrente Vharok Desperto.','Face Vharok Awakened.','Arauto: "Você está com o coração inteiro. Ninguém pode escolher por você."','Herald: "You hold the whole heart. No one can choose for you."'),
- ('Escolha o destino de Vharok (tecla K).','Choose the fate of Vharok (K key).','',''),
+ ('Escolha o destino de Vharok (tecla J).','Choose the fate of Vharok (J key).','',''),
  ('A história terminou. Os contratos dos Guardas continuam.','The story is over. Guard contracts remain.','',''),
 ]
 for i,(gp,ge,tp,te) in enumerate(Q):
@@ -71,5 +71,64 @@ SIDE = {
 }
 for k,(n,gp,ge,ip,ie) in SIDE.items():
     T[f'vharok.side.{k}.goal']=(gp,ge); T[f'vharok.side.{k}.intro']=(f'{n}: {ip}',f'{n}: {ie}')
-T['vharok.side.busy']=('Termine antes a missão que você já aceitou (tecla K).','Finish the task you already took first (K key).')
+T['vharok.side.busy']=('Termine antes a missão que você já aceitou (tecla J).','Finish the task you already took first (J key).')
 T['vharok.side.done']=('Missão secundária concluída!','Side quest complete!')
+
+T.update({
+ 'key.vharok.journal':('Diário de missões','Quest journal'),
+ 'key.vharok.talk':('Falar sobre missões com o NPC','Talk to an NPC about quests'),
+ 'vharok.journal.title':('Diário de Missões','Quest Journal'),
+ 'vharok.journal.main':('História principal — Ato %s','Main story — Act %s'),
+ 'vharok.journal.side':('Missão secundária','Side quest'),
+ 'vharok.journal.noside':('Nenhuma. Olhe para um NPC e aperte G.','None. Look at an NPC and press G.'),
+ 'vharok.journal.bounty':('Contrato da guarda','Guard contract'),
+ 'vharok.journal.nobounty':('Nenhum contrato aberto.','No open contract.'),
+ 'vharok.bounty.count':('Monstros abatidos: %s/%s','Monsters slain: %s/%s'),
+ 'vharok.journal.hint':('G: aceitar ou entregar missão olhando para o NPC','G: take or hand in a quest while looking at the NPC'),
+ 'vharok.talk.nobody':('Olhe para um NPC bem de perto.','Look at a nearby NPC.'),
+ 'vharok.talk.noquest':('Esta pessoa não tem missão para você.','This person has no quest for you.'),
+ 'vharok.book.journal':('Diário de missões (J)','Quest journal (J)'),
+ 'vharok.book.look':('Aparência','Appearance'),
+ 'vharok.look.title':('Aparência','Appearance'),
+ 'vharok.look.done':('Pronto','Done'),
+ 'vharok.look.unavailable':('Esta raça tem aparência própria.','This race has its own appearance.'),
+ 'vharok.look.gender':('Gênero: %s','Gender: %s'),
+ 'vharok.look.gender.0':('Masculino','Male'),
+ 'vharok.look.gender.1':('Feminino','Female'),
+ 'vharok.look.hair':('Cabelo: %s','Hair: %s'),
+ 'vharok.look.hair.0':('Careca','Bald'),
+ 'vharok.look.hair.1':('Curto','Short'),
+ 'vharok.look.hair.2':('Longo','Long'),
+ 'vharok.look.hair.3':('Rabo de cavalo','Ponytail'),
+ 'vharok.look.hair.4':('Tranças','Braids'),
+ 'vharok.look.hair.5':('Moicano','Mohawk'),
+ 'vharok.look.hair.6':('Coque','Bun'),
+ 'vharok.look.haircolor':('Cor do cabelo: %s','Hair color: %s'),
+ 'vharok.look.beard':('Barba: %s','Beard: %s'),
+ 'vharok.look.beard.0':('Sem','None'),
+ 'vharok.look.beard.1':('Por fazer','Stubble'),
+ 'vharok.look.beard.2':('Curta','Short'),
+ 'vharok.look.beard.3':('Longa','Long'),
+ 'vharok.look.skin':('Pele: %s','Skin: %s'),
+ 'vharok.look.skin.race':('da raça','race'),
+ 'vharok.look.eyes':('Olhos: %s','Eyes: %s'),
+ 'vharok.look.clothes':('Roupa: %s','Outfit: %s'),
+})
+T.update({
+ 'vharok.spell.escudo_arcano':('Escudo Arcano','Arcane Shield'),
+ 'vharok.spell.nova_de_gelo':('Nova de Gelo','Frost Nova'),
+ 'vharok.spell.chuva_de_meteoros':('Chuva de Meteoros','Meteor Swarm'),
+ 'vharok.spell.raizes_prendedoras':('Raízes Prendedoras','Entangling Roots'),
+ 'vharok.spell.forma_selvagem':('Forma Selvagem','Wild Shape'),
+ 'vharok.spell.alcateia':('Chamar a Alcateia','Call the Pack'),
+ 'vharok.spell.encanto_feerico':('Encanto Feérico','Fey Charm'),
+ 'vharok.spell.veu_dos_sonhos':('Véu dos Sonhos','Veil of Dreams'),
+ 'vharok.spell.pacto_de_sangue':('Pacto de Sangue','Blood Pact'),
+ 'vharok.spell.fogo_do_abismo':('Fogo do Abismo','Abyssal Fire'),
+ 'vharok.spell.tentaculos_do_vazio':('Tentáculos do Vazio','Void Tentacles'),
+ 'vharok.spell.olhar_do_alem':('Olhar do Além','Gaze from Beyond'),
+ 'vharok.spell.lanca_radiante':('Lança Radiante','Radiant Lance'),
+ 'vharok.spell.asas_de_luz':('Asas de Luz','Wings of Light'),
+ 'vharok.spell.lamina_espectral':('Lâmina Espectral','Spectral Blade'),
+ 'vharok.spell.armadura_de_sombras':('Armadura de Sombras','Armor of Shadows'),
+})

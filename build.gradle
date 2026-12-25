@@ -16,8 +16,15 @@ neoForge {
 // O mod 0.1.1 (criacao de personagem, racas, CPM) entra pronto; o codigo novo fica em src/.
 def baseJar = file('libs/vharok-base.jar')
 
+// A API do CPM vem embutida no .jar base.
+def cpmApi = tasks.register('cpmApi', Sync) {
+    from(zipTree(baseJar)) { include 'META-INF/jarjar/*.jar'; eachFile { path = name }; includeEmptyDirs = false }
+    into layout.buildDirectory.dir('cpm-api')
+}
+
 dependencies {
     compileOnly files(baseJar)
+    compileOnly fileTree(dir: layout.buildDirectory.dir('cpm-api'), include: '*.jar', builtBy: [cpmApi])
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

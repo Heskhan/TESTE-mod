@@ -14,6 +14,13 @@ public class VharokRpg {
         Progress.register(modBus);
         Entities.register(modBus);
         Kingdoms.register(modBus);
+        Appearance.register(modBus);
+        NeoForge.EVENT_BUS.addListener(Appearance::onTick);
+        NeoForge.EVENT_BUS.addListener(Appearance::onLogin);
+        NeoForge.EVENT_BUS.addListener(Appearance::onRespawn);
+        NeoForge.EVENT_BUS.addListener(Appearance::onLogout);
+        NeoForge.EVENT_BUS.addListener(Combat::onTick);
+        NeoForge.EVENT_BUS.addListener(Magic::onSummonTick);
         modBus.addListener(Net::register);
         NeoForge.EVENT_BUS.addListener(Combat::onAttack);
         NeoForge.EVENT_BUS.addListener(Combat::onLogout);

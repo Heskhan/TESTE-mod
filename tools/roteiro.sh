@@ -4,55 +4,64 @@ click() { xdotool mousemove "$1" "$2"; sleep 0.5; xdotool click 1; sleep 1; }
 next() { click 800 684; }
 cmd op Dev; cmd time set noon; cmd gamerule advance_time false; cmd weather clear; cmd difficulty peaceful
 
-# criacao do personagem: tiranossaurino, bruxo, primeiro patrono, taverna
+# personagem 1: anao, monge, taverna
 shot 02_racas 3
-click 324 220; shot 03_raca_escolhida 2; next
-shot 04_cores 3; next
-click 636 220; shot 05_classe 2; next
-click 428 88; shot 06_patrono 2; next
-click 636 88; shot 07_inicio 2; next
-shot 08_taverna 20
-key F5; shot 09_personagem_costas 4; key F5; shot 10_personagem_frente 4; key F5
+click 948 88; next
+next
+click 844 132; shot 03_monge 2; next
+click 636 88; next
+shot 04_aparencia 15
+click 174 88; shot 05_feminino 4                 # genero
+click 174 136; click 174 136; shot 06_cabelo 4   # cabelo
+click 174 232; click 174 232; shot 07_barba 4
+click 174 424; shot 08_jogo 4                    # pronto
 
-# NPCs parados de frente para o jogador, em campo aberto
 cmd tp Dev 1000 -60 1000 0 10
 sleep 8
-i=0
-for p in farmer librarian cleric weaponsmith; do
-  cmd "summon vharok:npc $((1003 - i * 2)) -60 1004 {NoAI:1b,Rotation:[180f,0f],VillagerData:{profession:\"minecraft:$p\",type:\"minecraft:plains\",level:2}}"
-  i=$((i + 1))
-done
-shot 11_npcs 8
+cmd "summon vharok:npc 1000 -60 1003 {NoAI:1b,Rotation:[180f,0f],VillagerData:{profession:\"minecraft:farmer\",type:\"minecraft:plains\",level:2}}"
+sleep 3
+cmd item replace entity Dev weapon.mainhand with minecraft:air
+key j; shot 09_diario 3; key Escape
 cmd kill @e[type=vharok:npc]
+key k; shot 10_livro 3; key Escape
 
-# armas na mao e no inventario
-for w in greatsword rapier dagger war_mace wizard_staff pact_blade; do
+# golpes desarmados em camera lenta
+cmd tp Dev 1000 -60 1000 0 5
+key F5; key F5
+cmd tick rate 2
+sleep 6
+for i in 1 2 3 4 5; do xdotool click 1; shot 11_soco_$i 2.6; sleep 2; done
+cmd tick rate 20
+key F5
+
+# armas orientais
+for w in katana wakizashi nunchaku bo_staff sai naginata war_fan; do
   cmd item replace entity Dev weapon.mainhand with vharok:$w
   shot 12_arma_$w 3
 done
 i=0
-for w in greataxe longsword handwraps oath_blade druid_staff sorcerer_focus hunting_spear greatsword; do
+for w in katana wakizashi nunchaku bo_staff sai naginata war_fan; do
   cmd item replace entity Dev hotbar.$i with vharok:$w; i=$((i + 1))
 done
-cmd item replace entity Dev weapon.mainhand with vharok:greatsword
 key e; shot 13_inventario 3; key Escape
 
-# golpe em camera lenta
-cmd tick rate 2
+# personagem 2: elfo bruxo do abismo, para conferir magia
+cmd clear Dev
+cmd vharok ficha reset
 sleep 4
-xdotool click 1; shot 14_golpe_1a_pessoa 2; sleep 6
-key F5; key F5; sleep 4
-xdotool click 1; shot 15_golpe_3a_pessoa_a 1.5; shot 16_golpe_3a_pessoa_b 1
-sleep 6; key F5
-cmd tick rate 20
-
-# livro
-key k; shot 17_livro 4; key Escape
-
-# reino de teste com NPCs
-cmd tp Dev 0 -60 0 0 0
-sleep 5
-cmd vharok testar_reinos
-cmd tp Dev 160 -45 -35 0 25
-shot 18_reino 25
-for x in 0 80 160; do cmd tp Dev $x -48 -22 0 35; shot 19_povoado_$x 15; done
+shot 14_reset 3
+click 532 88; next
+next
+click 636 220; next
+click 636 88; next
+click 636 88; next
+shot 15_aparencia_elfo 15
+click 174 424
+cmd tp Dev 1100 -60 1100 0 10
+sleep 6
+cmd item replace entity Dev weapon.mainhand with vharok:pact_blade
+cmd "summon minecraft:husk 1100 -60 1105 {NoAI:1b}"
+cmd difficulty easy
+sleep 3
+xdotool click 3; shot 16_magia 0.6
+cmd difficulty peaceful

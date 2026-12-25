@@ -63,6 +63,37 @@ def weapon(i):
     if i == 'sorcerer_focus':
         return [b(0,-2,0,1.2,8,1.2,GRIP2), b(0,-3,0,2,1.2,2,GOLD), b(0,6,0,3,1,3,GOLD), b(0,7,0,4,4,4,RED), b(0,11,0,2.2,1.4,2.2,RED), b(0,7.8,0,5,2.4,2.4,RED),
                 b(-2.4,6.5,2.4,0.6,4,0.6,GOLD), b(2.4,6.5,-2.4,0.6,4,0.6,GOLD), b(0,12.4,0,0.8,1.6,0.8,GOLD)]
+    if i == 'katana':
+        out = grip(7, wrap=DARK, pommel=GOLD, y=-2) + [b(0,5,0,3.2,0.7,2.6,GOLD)]
+        for n in range(8):  # lamina curva
+            x = 0.012 * n * n
+            out += [b(x, 5.7+n*2.2, 0, 1.3, 2.3, 0.6, IRON), b(x-0.85, 5.7+n*2.2, 0, 0.45, 2.3, 0.3, EDGE)]
+        return out + [b(0.75, 23.3, 0, 0.8, 1.2, 0.5, EDGE)]
+    if i == 'wakizashi':
+        out = grip(5, wrap=DARK, pommel=GOLD) + [b(0,4,0,2.8,0.6,2.2,GOLD)]
+        for n in range(5):
+            out += [b(0.02*n*n, 4.6+n*2, 0, 1.3, 2.1, 0.6, IRON), b(0.02*n*n-0.85, 4.6+n*2, 0, 0.45, 2.1, 0.3, EDGE)]
+        return out
+    if i == 'nunchaku':
+        out = [b(0,-3,0,1.6,10,1.6,GRIP), b(0,-3.4,0,2,0.8,2,GOLD), b(0,6.6,0,2,0.8,2,DARK)]
+        out += [b(0.5+n*0.8, 7.6+(1.6 if n in (1,2) else 0.6 if n in (0,3) else 0), 0, 0.7, 0.9, 0.7, IRON) for n in range(5)]
+        return out + [b(4.6,-1,0,1.6,9,1.6,GRIP), b(4.6,-1.4,0,2,0.8,2,GOLD), b(4.6,7.6,0,2,0.8,2,DARK)]
+    if i == 'bo_staff':
+        return [b(0,-12,0,1.3,36,1.3,GRIP), b(0,-12,0,1.6,2,1.6,DARK), b(0,22,0,1.6,2,1.6,DARK), b(0,1,0,1.7,6,1.7,RED), b(0,-0.2,0,1.9,0.8,1.9,GOLD), b(0,7.4,0,1.9,0.8,1.9,GOLD)]
+    if i == 'sai':
+        return grip(5, wrap=RED, pommel=IRON) + [b(0,4,0,7,0.9,1,IRON), b(-3.2,4.9,0,0.8,5,0.8,IRON), b(3.2,4.9,0,0.8,5,0.8,IRON),
+                b(0,4.9,0,1,12,1,IRON), b(0,16.9,0,0.6,1.6,0.6,EDGE)]
+    if i == 'naginata':
+        out = [b(0,-10,0,1.2,26,1.2,GRIP2), b(0,-11,0,1.8,1.2,1.8,GOLD), b(0,15,0,2.4,1.2,2.4,GOLD), b(0,11,0,1.5,3,1.5,RED)]
+        for n in range(6):
+            x = 0.05 * n * n
+            out += [b(x, 16.2+n*2, 0, 2.4-n*0.2, 2.1, 0.6, IRON), b(x-1.4+n*0.1, 16.2+n*2, 0, 0.45, 2.1, 0.3, EDGE)]
+        return out
+    if i == 'war_fan':
+        out = [b(0,-2,0,1.2,6,1.2,GRIP2), b(0,-2.6,0,1.8,0.8,1.8,GOLD), b(0,4,0,2.6,1.4,1,DARK)]
+        for n, (x, h) in enumerate(((-6,4),(-4,6.5),(-2,8),(0,8.5),(2,8),(4,6.5),(6,4))):
+            out += [b(x*0.55, 5, 0, 1.3, h*0.6, 0.6, DARK), b(x, 5+h*0.5, 0, 2.1, h, 0.45, RED), b(x, 5+h*1.5, 0, 2.1, 0.8, 0.55, GOLD)]
+        return out
     # manoplas
     out = [b(0,-1,0,4.4,5,4.4,LEATHER), b(0,4,0,5,3,5,CLOTH), b(0,0.4,0,4.6,0.7,4.6,GRIP2), b(0,2.4,0,4.6,0.7,4.6,GRIP2)]
     out += [b(x,7,-1.2,0.9,1.2,1.4,IRON) for x in (-1.8,-0.6,0.6,1.8)]
@@ -74,7 +105,7 @@ DISPLAY = {
  'firstperson_righthand': {'rotation':[0,-90,-20],'translation':[1.13,1.8,1.13],'scale':[0.5,0.5,0.5]},
  'firstperson_lefthand':  {'rotation':[0,90,20],'translation':[1.13,1.8,1.13],'scale':[0.5,0.5,0.5]},
 }
-WEAPONS = 'greataxe greatsword longsword rapier dagger handwraps war_mace oath_blade hunting_spear druid_staff sorcerer_focus wizard_staff pact_blade'.split()
+WEAPONS = 'greataxe greatsword longsword rapier dagger handwraps war_mace oath_blade hunting_spear druid_staff sorcerer_focus wizard_staff pact_blade katana wakizashi nunchaku bo_staff sai naginata war_fan'.split()
 
 def weapons():
     tex = Image.new('RGBA', (16, 16))
