@@ -1,16 +1,15 @@
 package br.vharok.rpg;
 
 import br.vharok.Vharok;
-import com.mojang.math.Axis;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.ClientAvatarEntity;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Avatar;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.entity.ClientAvatarEntity;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -18,6 +17,7 @@ import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlers
 import net.neoforged.neoforge.client.renderstate.AvatarRenderStateModifier;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import org.joml.Matrix4f;
 
 /**
  * Animacoes de golpe no cliente. Em terceira pessoa giram os bracos do modelo humanoide,
@@ -72,8 +72,8 @@ public final class ClientAnim {
             var stack = event.getPoseStack();
             // o braco direito da terceira pessoa vira um movimento da arma na tela
             stack.translate(-0.25f * p[1] * w, 0.12f * (-p[0] - 1.3f) * w, -0.15f * w);
-            stack.mulPose(Axis.ZP.rotationDegrees(25 * p[1] * w));
-            stack.mulPose(Axis.XP.rotationDegrees(-22 * (p[0] + 1.5f) * w));
+            stack.mulPose(new Matrix4f().rotateZ((float) Math.toRadians(25 * p[1] * w))
+                    .rotateX((float) Math.toRadians(-22 * (p[0] + 1.5f) * w)));
         });
     }
 
