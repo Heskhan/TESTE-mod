@@ -16,11 +16,10 @@ Use um **mundo novo**: os povoados limpam o terreno onde são construídos.
 | Achar povoados | `/vharok reinos` |
 | Missão principal | clique direito no **Arauto** |
 | Contrato repetível | clique direito no **Guarda** |
+| Missões secundárias | **agachado + clique direito** nos outros NPCs (ferreiro, armeiro, fazendeiro, pescador, caçador, taverneiro, sacerdote, escriba) |
 
-## Ainda falta
-- Animações de golpe próprias no CPM
-- NPCs com aparência própria (hoje usam o modelo de aldeão)
-- Modelos 3D das armas (hoje são texturas 16x16)
-- Missões secundárias variadas
+## Testes automáticos
+A cada envio o GitHub compila, liga um servidor e abre o jogo de verdade; as fotos ficam no ramo **telas** (roteiro em `tools/roteiro.sh`).
+Combate (dano e combos), magias e missões ainda não foram jogados até o fim.
 
 `libs/vharok-base.jar` é o mod 0.1.1 já compilado (inclui o Customizable Player Models, MIT, de tom5454).
